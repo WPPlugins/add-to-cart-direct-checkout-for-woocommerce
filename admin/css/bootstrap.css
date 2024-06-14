@@ -11248,19 +11248,6 @@
 	z-index:1;
 }
 
-.bootstrap-wrapper .pi-shadow:after{
-	content: "";
-	background: url(../img/banner-bg.jpg) center center no-repeat;
-	background-size:cover;
-    opacity: 0.1;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    position: absolute;
-    z-index: -1;
-}
-
 @media (max-width:1124px){
 	.bootstrap-wrapper .pisol-top-menu{
 		flex-wrap: wrap !important;
