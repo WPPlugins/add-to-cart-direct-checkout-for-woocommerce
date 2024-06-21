@@ -15,6 +15,10 @@
    id="svg356"
    sodipodi:docname="result.svg"
    inkscape:version="1.0.2-2 (e86c870879, 2021-01-15)">
+	<defs>
+    <animate xlink:href="#path290" attributeName="fill" values="#00dc7f;#00a861" dur="3s" repeatCount="indefinite"></animate>
+		<animate xlink:href="#path159" attributeName="fill" values="#00dc7f;#ff6600" dur="3s" repeatCount="indefinite"></animate>
+  </defs>
   <sodipodi:namedview
      pagecolor="#ffffff"
      bordercolor="#666666"

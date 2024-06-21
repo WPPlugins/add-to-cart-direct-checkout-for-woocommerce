@@ -48,7 +48,7 @@ class Pi_Dcw_Public {
 	public $custom_url;
 	public $disable_cart;
 	public $single_page_checkout;
-	
+	public $retain_utm_parameter = 1;
 	/**
 	 * Initialize the class and set its properties.
 	 *
@@ -69,6 +69,8 @@ class Pi_Dcw_Public {
 		$this->custom_url = get_option('pi_dcw_global_custom_url',"");
 		$this->disable_cart = get_option('pi_dcw_disable_cart',1);
 		$this->single_page_checkout = get_option('pi_dcw_single_page_checkout',1);
+
+		$this->retain_utm_parameter = get_option('pi_dcw_retain_utm_parameter', 1);
 		
 		add_filter( 'woocommerce_add_to_cart_redirect', array($this,'redirect_to_selected_page') );
 
@@ -99,6 +101,11 @@ class Pi_Dcw_Public {
 		add_filter( 'woocommerce_enable_order_notes_field' , array($this,'keepOrderNote') );
 
 		add_filter( 'woocommerce_coupons_enabled', array($this,'removeCoupon') );
+
+		/**
+		 * This allows us to retain utm parameters in the add-to-cart url
+		 */
+		add_action('init', [$this, 'save_required_parameter_to_session']);
 	}
 
 	
@@ -199,6 +206,13 @@ class Pi_Dcw_Public {
 				$url = wc_get_checkout_url();
 			}else{
 				$url = $product_redirect_to_page;
+			}
+		}
+
+		if(!empty($url) && !empty($this->retain_utm_parameter)){
+			$required_parameters = self::get_required_parameters();
+			if(!empty($required_parameters)){
+				$url = add_query_arg($required_parameters, $url);
 			}
 		}
 
@@ -317,6 +331,31 @@ class Pi_Dcw_Public {
 			$enabled = false;
 		}
 		return $enabled;
+	}
+
+	function save_required_parameter_to_session(){
+
+		if(empty($this->retain_utm_parameter)) return;
+
+		/**
+		 * we want to retain parameter only when the url is for add-to-cart
+		 */
+		if(isset($_GET['add-to-cart'])){
+			if(isset($_GET) && !empty($_GET)){
+				foreach ($_GET as $key => $value) {
+					if(strpos($key, 'utm_') !== false){
+						$_SESSION['required_parameters'][$key] = $value;
+					}
+				}
+			}
+		}
+	}
+
+	static function get_required_parameters(){
+		if(isset($_SESSION['required_parameters'])){
+			return $_SESSION['required_parameters'];
+		}
+		return array();
 	}
 
 }

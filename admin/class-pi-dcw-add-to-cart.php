@@ -45,6 +45,7 @@ class Class_Pi_Dcw_AddToCart{
             array('field'=>'pi_dcw_select_option_text','desc'=>__('This text will be shown on the archive page for the variable product, leave blank if you want to use default text','pi-dcw'), 'label'=>__('Select options button text','pi-dcw'),'type'=>'text', 'default'=>""),
 
             array('field'=>'pi_dcw_read_more_text','desc'=>'This text will be shown on archive page for the product when the product is out of stock, leave blank if you want to use default text', 'label'=>__('Read more button text','pi-dcw'),'type'=>'text', 'default'=>""),
+            array('field'=>'pi_dcw_retain_utm_parameter','desc'=>'By default WooCommerce removes UTM parameters so by enabling this option you can Retain UTM parameter in the add-to-cart url', 'label'=>__('Retain UTM parameter in add-to-cart url','pi-dcw'),'type'=>'switch', 'default'=> 1),
             
            
         );

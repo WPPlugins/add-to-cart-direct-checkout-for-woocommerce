@@ -40,11 +40,11 @@ class Pi_Dcw_Menu{
     function menu_option_page(){
         ?>
         <div class="bootstrap-wrapper">
-        <div class="container mt-2">
-            <div class="row">
+        <div class="pisol-container mt-2">
+            <div class="pisol-row">
                     <div class="col-12">
                         <div class='bg-dark'>
-                        <div class="row">
+                        <div class="pisol-row">
                             <div class="col-12 col-sm-2 py-2">
                                     <a href="https://www.piwebsolution.com/" target="_blank"><img class="img-fluid ml-2" src="<?php echo plugin_dir_url( __FILE__ ); ?>img/pi-web-solution.png"></a>
                             </div>
@@ -55,10 +55,10 @@ class Pi_Dcw_Menu{
                         </div>
                     </div>
             </div>
-            <div class="row">
+            <div class="pisol-row">
                 <div class="col-12">
                 <div class="bg-light border pl-3 pr-3 pb-3 pt-0">
-                    <div class="row">
+                    <div class="pisol-row">
                         <div class="col">
                         <?php do_action($this->plugin_name.'_tab_content'); ?>
                         </div>
@@ -77,19 +77,25 @@ class Pi_Dcw_Menu{
         <?php if(  !pi_dcw_pro_check() ) : ?>
         <div class="col-12 col-sm-12 col-md-4 pt-3">
 
-                <div class="bg-dark text-light text-center mb-3">
-                    <a href="<?php echo PI_DCW_BUY_URL; ?>" target="_blank">
-                        <?php new pisol_promotion('add_to_cart_installation_date'); ?>
-                    </a>
-                </div>
+            <div class="bg-dark text-light text-center mb-3">
+                <a href="<?php echo PI_DCW_BUY_URL; ?>" target="_blank">
+                    <?php new pisol_promotion('add_to_cart_installation_date'); ?>
+                </a>
+            </div>
             
            <div class="pi-shadow">
-            <div class="pi-top-content text-left">
-                    <img id="pi-promotion-banner" src="<?php echo plugin_dir_url( __FILE__ ); ?>img/bg.svg">
-                    <h2 id="pi-banner-tagline" class="text-light">GET POR FOR <?php echo PI_DCW_PRICE; ?> ONLY</h2>
+                <div class="pisol-row justify-content-center">
+                    <div class="col-md-7 col-sm-12">
+                        <div class="p-2  text-center">
+                            <img class="img-fluid" src="<?php echo esc_url(plugin_dir_url( __FILE__ )); ?>img/bg.svg">
+                        </div>
+                    </div>
                 </div>
-                <!--<h2 class="text-light  "><span>Get Pro for <h2 class="h1 font-weight-bold my-2 text-light"><?php echo PI_DCW_PRICE; ?></h2> </span></h2>
-                <a class="btn btn-sm btn-danger text-uppercase mb-2" href="<?php echo PI_DCW_BUY_URL; ?>" target="_blank">Click to Buy Now</a> <a class="btn btn-sm mb-2 btn-warning text-uppercase" href="https://websitemaintenanceservice.in/dcw_demo/" target="_blank">Try Pro on demo site</a>-->
+                <div class="text-center py-2">
+                    <a class="btn btn-success btn-sm text-uppercase mb-2 " href="<?php echo esc_url(PI_DCW_BUY_URL); ?>&utm_ref=top_link" target="_blank">Buy Now !!</a>
+                    <a class="btn btn-sm mb-2 btn-secondary text-uppercase" href="https://websitemaintenanceservice.in/dcw_demo/" target="_blank">Try Demo</a>
+                </div>
+                <h2 id="pi-banner-tagline" class="mb-0">Get Pro for <?php echo esc_html(PI_DCW_PRICE); ?> Only</h2>
                 <div class="inside mt-2">
                     <ul class="text-left pisol-pro-feature-list">
                     <li >Our Redirect also works with <span class="font-weight-bold text-primary">Ajax add to cart</span> button</li>

@@ -4,7 +4,7 @@ Donate link: piwebsolution.com
 Tags: WooCommerce direct checkout, direct checkout, WooCommerce Single Page Checkout, one page checkout, redirect to checkout
 Requires at least: 3.0.1
 Tested up to: 6.5.2
-Stable tag: 2.1.73.22
+Stable tag: 2.1.73.23
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,7 @@ WooCommerce direct checkout is a helpful tool to simplify the checkout process.
 * Force user to login or register before they can go to checkout page, so user will have to login or register to place an order (**Force Authentication Before Checkout for WooCommerce**)
 * You can show a custom message then user is asked to login before checkout 
 * Sold individually option for the product, so that user can buy only one quantity of that product or variation
+* Ensure that UTM parameters are retained in the "Add to Cart" link to track the order's source. If UTM parameters are present in the URL, they will also be preserved on the checkout page.
 
 = Fast checkout =
 WooCommerce Direct Checkout aims to simplify the checkout process, leading to an immediate increase in sales. This plugin for WooCommerce allows you to redirect users to the checkout instead of cart page.
