@@ -11,15 +11,19 @@ class pisol_dcw_direct_checkout_review{
     public $saved_value;
     public $review_url;
     public $review_after;
+    public $buy_url;
+    public $price;
     
-    function __construct($title, $slug ){
+    function __construct($title, $slug, $buy_url = '', $price = '' ){
         if(function_exists('is_admin') && is_admin()){
         $this->title = $title;
         $this->slug = $slug;
         $this->activation_date = "pi_review_activation_date_{$this->slug}";
         $this->saved_value = "pi_review_saved_value_{$this->slug}";
         $this->review_url = "https://wordpress.org/support/plugin/{$this->slug}/reviews/?rate=5#new-post";
-        $this->review_after = 7;
+        $this->review_after = 6;
+        $this->buy_url = $buy_url;
+        $this->price = $price;
 
         //update_option($this->saved_value, array('preference'=> 'later', 'update_at'=>'2021/06/10'));
         //delete_option($this->saved_value);
@@ -30,37 +34,60 @@ class pisol_dcw_direct_checkout_review{
     }
 
     function display_admin_notice() {
- 
+    
         $options = get_option($this->saved_value);
 
-	    $activation_time = $this->getInstallationDate();
+        $activation_time = $this->getInstallationDate();
 
-	    $notice = '<div class="notice notice-success is-dismissible">';
+        $notice = '<div class="notice notice-error is-dismissible">';
+        $notice .= '<style>.pisol-review-btn {
+            display: block;
+            padding: 10px 15px;
+            color: #FFF;
+            text-decoration: none;
+            border-radius: 2px;
+        }
+        
+        .pi-active-btn {
+            background-color: #00adb5;
+        }
+        
+        .pi-passive-btn {
+            background-color: #ccc;
+        }
+
+        .pi-buy-now-btn {
+            background-color: #ee6443;
+        }
+        </style>';
         $notice .= '<div style="display:flex;">';
         $notice .= '<img style="max-width:90px; height:auto;" src="'.plugin_dir_url( __FILE__ ).'review-icon.svg" alt="pi web solution">';
         $notice .= '<div style="margin-left:20px;">';
-        $notice .= '<p><b>'.__("We have worked hard to develop the plugin and it would really appreciate us if you dropped a short review about the plugin. Your review means a lot to us and we are working to make the plugin more awesome. Thanks for using {$this->title}").'</b></p>';
-        $notice .= '<ul style="display: inline-grid;
+        $notice .= '<p>'.__("Hi there, You've been using <strong>{$this->title}</strong> on your site for a few days.<br> I hope it's been helpful. If you're enjoying my plugin, would you mind rating it 5-stars to help spread the word?").'</p>';
+        $notice .= '<ul style="margin-top:15px; display: flex;
         grid-template-columns: 1fr 1fr 1fr;
         grid-column-gap: 20px;
         text-align: center;">';
-        $notice .= '<li><a val="later" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'later',  '_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'">'.__("Remind me later").'</a></li>';
-        $notice .= '<li><a style="font-weight:bold;" val="given" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'now','_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'" target="_blank">'.__("Review Here").'</a></li>';
-		$notice .= '<li><a val="never" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'never', '_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'">'.__("I would not").'</a></li>';	        
+        $notice .= '<li><a val="later" class="pi-active-btn pisol-review-btn" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'later',  '_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'">'.__("Remind me later").'</a></li>';
+        $notice .= '<li><a  class="pi-active-btn pisol-review-btn" style="font-weight:bold;" val="given" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'now','_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'" target="_blank">'.__("Review Here").'</a></li>';
+        $notice .= '<li><a  class="pi-passive-btn pisol-review-btn" val="never" href="'.add_query_arg(array('action' => "pi_save_review_preference_{$this->slug}", 'preference'=>'never', '_wpnonce'=>wp_create_nonce( "pi_save_review_preference_{$this->slug}" )), admin_url('admin-post.php')).'">'.__("I would not").'</a></li>';	 
+        if($this->buy_url && $this->price){       
+            $notice .= '<li><a target="_blank" class="pi-buy-now-btn pisol-review-btn" val="never" href="'.esc_url($this->buy_url).'&utm_ref=review_reminder">'.sprintf(__("BUY PRO FOR %s"), $this->price).'</a></li>';	
+        }        
         $notice .= '</ul>';
         $notice .= '</div>';
         $notice .= '</div>';
         $notice .= '</div>';
         
-	    if(!$options && current_time('timestamp') >= strtotime($activation_time." +{$this->review_after} days")){
-	        echo $notice;
-	    } else if(is_array($options)) {
-	        if( array_key_exists('preference', $options) && array_key_exists('update_at', $options) && $options['preference'] =='later'){ 
+        if(!$options && current_time('timestamp') >= strtotime($activation_time." +{$this->review_after} days")){
+            echo $notice;
+        } else if(is_array($options)) {
+            if( array_key_exists('preference', $options) && array_key_exists('update_at', $options) && $options['preference'] =='later'){ 
                 if($this->validateDate($options['update_at']) && current_time('timestamp') >= strtotime($options['update_at']." +{$this->review_after} days")){
-	                echo $notice;
+                    echo $notice;
                 }
-	        }
-	    }
+            }
+        }
     }
 
     function savePreference(){
@@ -96,7 +123,7 @@ class pisol_dcw_direct_checkout_review{
         $get_install_date = get_option($this->activation_date);
         if(empty($get_install_date) || !$this->validateDate($get_install_date)){
             $now = current_time( "Y/m/d" );
-    	    add_option( $this->activation_date, $now );
+            add_option( $this->activation_date, $now );
             return $now;
         }
         return $get_install_date;
@@ -111,5 +138,5 @@ class pisol_dcw_direct_checkout_review{
     }
 }
 
-new pisol_dcw_direct_checkout_review('Add to cart direct checkout plugin', 'add-to-cart-direct-checkout-for-woocommerce');
+new pisol_dcw_direct_checkout_review('Add to cart direct checkout plugin', 'add-to-cart-direct-checkout-for-woocommerce', PI_DCW_BUY_URL, PI_DCW_PRICE);
 }
