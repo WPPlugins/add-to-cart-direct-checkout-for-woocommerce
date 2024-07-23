@@ -148,7 +148,7 @@ class pisol_dcw_quick_view_frontend{
 	public function pisol_add_button(){
 
 		global $post;
-        echo '<a data-product-id="'.$post->ID.'"class="quick_view button pisol_quick_view_button" >
+        echo '<a data-product-id="'.esc_attr( $post->ID ).'"class="quick_view button pisol_quick_view_button" >
         <span>'.esc_html($this->pi_dcw_quick_view_text).'</span></a>';
 	}
 
@@ -180,7 +180,7 @@ class pisol_dcw_quick_view_frontend{
 			 while ( have_posts() ) : the_post(); ?>
 			 <div class="pisol-quick-view-box animated fadeInDown">
 	 	    <script>
-		 	    var url = "<?php echo $this->pisol_plugin_dir_url; ?>/js/prettyPhoto.init.js";
+		 	    var url = "<?php echo esc_url( $this->pisol_plugin_dir_url ); ?>/js/prettyPhoto.init.js";
 		 	    var wc_add_to_cart_variation_params = <?php echo json_encode($parameter); ?>;     
 				 jQuery.getScript(url);
 			 </script>
@@ -225,13 +225,13 @@ class pisol_dcw_quick_view_frontend{
 			/* disabling the next and previous button */
 			if(false): 
 			?>
- 	        <div class ="pisol_prev_data" data-pisol-prev-id = "<?php echo $prev_post_id; ?>">
- 	        <?php echo $prev_post_title; ?>
- 	            <?php echo $prev_thumbnail; ?> 
+ 	        <div class ="pisol_prev_data" data-pisol-prev-id = "<?php echo esc_attr( $prev_post_id ); ?>">
+ 	        <?php echo wp_kses_post( $prev_post_title ); ?>
+ 	            <?php echo wp_kses_post( $prev_thumbnail ); ?> 
  	        </div> 
- 	        <div class ="pisol_next_data" data-pisol-next-id = "<?php echo $next_post_id; ?>">
- 	        <?php echo $next_post_title; ?>
- 	             <?php echo $next_thumbnail; ?> 
+ 	        <div class ="pisol_next_data" data-pisol-next-id = "<?php echo esc_attr( $next_post_id ); ?>">
+ 	        <?php echo wp_kses_post( $next_post_title ); ?>
+ 	             <?php echo wp_kses_post( $next_thumbnail ); ?> 
 			 </div> 
 			<?php endif; ?>
 		</div>

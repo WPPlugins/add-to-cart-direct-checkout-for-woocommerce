@@ -9,7 +9,7 @@
  * that starts the plugin.
  *
  * @link              piwebsolution.com
- * @since             2.1.73.26
+ * @since             2.1.73.27
  * @package           Pi_Dcw
  *
  * @wordpress-plugin
@@ -17,7 +17,7 @@
  * Requires Plugins:  woocommerce
  * Plugin URI:        https://www.piwebsolution.com/product/add-to-cart-direct-checkout-for-woocommerce-pro/
  * Description:       WooCommerce single page checkout, lets you show cart and checkout option on single page, that is one page checkout for WooCommerce, along with it you can redirect user directly to checkout as they click add to cart
- * Version:           2.1.73.26
+ * Version:           2.1.73.27
  * Author:            PI Websolution
  * Author URI:        https://www.piwebsolution.com/
  * License:           GPL-2.0+
@@ -49,7 +49,7 @@ if(pi_dcw_pro_check()){
     function pi_dcw_pro_error_notice() {
         ?>
         <div class="error notice">
-            <p><?php _e( 'You have pro version of add to cart redirect active please deactivate the pro version first and then activate free version', 'pi-dcw' ); ?></p>
+            <p><?php esc_html_e( 'You have pro version of add to cart redirect active please deactivate the pro version first and then activate free version', 'pi-dcw' ); ?></p>
         </div>
         <?php
     }
@@ -61,7 +61,7 @@ if(!is_plugin_active( 'woocommerce/woocommerce.php')){
     function pi_dcw_my_error_notice() {
         ?>
         <div class="error notice">
-            <p><?php _e( 'Please Install and Activate WooCommerce plugin, without that this plugin cant work', 'pi-dcw' ); ?></p>
+            <p><?php esc_html_e( 'Please Install and Activate WooCommerce plugin, without that this plugin cant work', 'pi-dcw' ); ?></p>
         </div>
         <?php
     }
@@ -78,7 +78,7 @@ define('PI_DCW_PRICE', '$16');
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'PI_DCW_VERSION', '2.1.73.26' );
+define( 'PI_DCW_VERSION', '2.1.73.27' );
 define( 'PISOL_DCW_DELETE_SETTING', false );
 
 /**

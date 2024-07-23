@@ -94,10 +94,10 @@ class Pi_Dcw_Pro_Woo {
 				?>
 			<div id="pi-pro-buy">
 				<div id="pi-buy-now">
-					<h2>BUY PRO VERSION OF<br>DIRECT CHECKOUT FOR<br><span class="pi-price"><?php echo PI_DCW_PRICE; ?></span><br> then you can overwrite global redirect setting</h2>
+					<h2>BUY PRO VERSION OF<br>DIRECT CHECKOUT FOR<br><span class="pi-price"><?php echo esc_html( PI_DCW_PRICE ); ?></span><br> then you can overwrite global redirect setting</h2>
 				</div>
 				<div id="pi-buy-container">
-				<a href="<?php echo PI_DCW_BUY_URL; ?>" id="pi-buy-button">BUY NOW</a>	
+				<a href="<?php echo esc_url( PI_DCW_BUY_URL ); ?>" id="pi-buy-button">BUY NOW</a>	
 				</div>
 			</div>
 				<?php

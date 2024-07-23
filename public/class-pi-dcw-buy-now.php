@@ -111,7 +111,7 @@ class Pi_WooCommerce_Quick_Buy_Auto_Add {
 		$class = 'pisol_type_'.$product->get_type();
 
 
-		echo '<button class="button pisol_single_buy_now pisol_buy_now_button '.$class.'" type="submit" name="pi_quick_checkout" value="'.esc_attr($product_id).'">'.$this->label_loop.'</button>';
+		echo '<button class="button pisol_single_buy_now pisol_buy_now_button '.esc_attr( $class ).'" type="submit" name="pi_quick_checkout" value="'.esc_attr($product_id).'">'.esc_html( $this->label_loop ).'</button>';
 
 		if($product->is_type('simple')){
 			echo '<input  type="hidden" name="add-to-cart" value="'.esc_attr($product_id).'">';
@@ -132,13 +132,13 @@ class Pi_WooCommerce_Quick_Buy_Auto_Add {
 		if ( $product->get_type() == 'simple' ) {
 			$link  = $this->get_product_addtocartLink($product, 1, $this->loop_redirect);
 			if($link !== false && $product->is_in_stock()){
-				echo $this->buttonHtml($link, $this->label_loop);
+				echo wp_kses_post( $this->buttonHtml($link, $this->label_loop) );
 			}
 		}
 	}
 
 	function buttonHtml($link, $label){
-		return '<a class="pisol_buy_now_button" href="'.esc_url($link).'">'.$label.'</a>';
+		return '<a class="pisol_buy_now_button" href="'.esc_url( $link ).'">'.esc_html( $label ).'</a>';
 	}
 
 	public function get_product_addtocartLink( $product, $qty = 1 , $page= 'checkout') {

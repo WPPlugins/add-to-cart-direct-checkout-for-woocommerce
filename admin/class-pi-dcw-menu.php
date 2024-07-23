@@ -46,7 +46,7 @@ class Pi_Dcw_Menu{
                         <div class='bg-dark'>
                         <div class="pisol-row">
                             <div class="col-12 col-sm-2 py-2">
-                                    <a href="https://www.piwebsolution.com/" target="_blank"><img class="img-fluid ml-2" src="<?php echo plugin_dir_url( __FILE__ ); ?>img/pi-web-solution.png"></a>
+                                    <a href="https://www.piwebsolution.com/" target="_blank"><img class="img-fluid ml-2" src="<?php echo esc_url( plugin_dir_url( __FILE__ ) ); ?>img/pi-web-solution.png"></a>
                             </div>
                             <div class="col-12 col-sm-10 d-flex text-center small">
                                 <?php do_action($this->plugin_name.'_tab'); ?>
@@ -78,7 +78,7 @@ class Pi_Dcw_Menu{
         <div class="col-12 col-sm-12 col-md-4 pt-3">
 
             <div class="bg-dark text-light text-center mb-3">
-                <a href="<?php echo PI_DCW_BUY_URL; ?>" target="_blank">
+                <a href="<?php echo esc_url( PI_DCW_BUY_URL ); ?>" target="_blank">
                     <?php new pisol_promotion('add_to_cart_installation_date'); ?>
                 </a>
             </div>
@@ -102,7 +102,7 @@ class Pi_Dcw_Menu{
                     <li class="border-top  mb-0">
                     <span class="font-weight-bold text-primary">Make Buy now button work like Amazon.com buy now button</span>
                     </li>
-                    <li class="border-top  mb-0">Set custom redirect on each product, so they get redirected to some related product where they can buy that as well</li>
+                    <li class="border-top  mb-0">Set <span class="font-weight-bold text-primary">custom redirect on each product</span>, you can set different redirect for each <span class="font-weight-bold text-primary">variation product</span> as well</li>
                     <li class="border-top  mb-0"><span class="font-weight-bold text-primary">Product Overwrite</span> for redirect setting</li>
                     <li class="border-top  mb-0"><span class="font-weight-bold text-primary">Disable redirect</span> for an specific product</li>
                     <li class="border-top  mb-0"><span class="font-weight-bold text-primary">Enable redirect</span> for an only specific product</li>
@@ -120,7 +120,7 @@ class Pi_Dcw_Menu{
                     <li class="border-top border-top">Set different <span class="font-weight-bold text-primary">order success page for each product</span></li>
                     </ul>
                     <div class="text-center pb-3">
-                    <a class="btn btn-primary btn-lg mt-2 mb-2" href="<?php echo PI_DCW_BUY_URL; ?>" target="_blank">BUY PRO VERSION</a>
+                    <a class="btn btn-primary btn-md mt-2 mb-2" href="<?php echo esc_url( PI_DCW_BUY_URL ); ?>" target="_blank">BUY PRO VERSION</a>
                     </div>
                 </div>
             </div>
