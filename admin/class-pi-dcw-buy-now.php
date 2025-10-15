@@ -37,7 +37,7 @@ class Class_Pi_Dcw_Buy_Now{
 
             array('field'=>'sunday', 'class'=> 'bg-dark opacity-75 text-light', 'class_title'=>'text-light font-weight-light h4', 'label'=>__('Buy now Button behavior'), 'type'=>'setting_category'),
 
-            array('field'=>'pi_dcw_buy_now_behavior','desc'=>'Simple => user will be redirected to the checkout page,<br> Advance => user can have many product in his cart but he can checkout with this single product leaving other product in his cart (this make the buy now behave like <b>amazon.com</b> buy now button)', 'label'=>__('Buy not behavior'),'type'=>'select', 'default'=>'simple', 'value'=>array('simple'=>'Simple', 'advance'=>'Advance (Like Amazon.com buy now button)'), 'pro'=>true),
+            array('field'=>'pi_dcw_buy_now_behavior','desc'=>'Simple => user will be redirected to the checkout page,<br> Advance => user can have many product in his cart but he can checkout with this single product leaving other product in his cart (this make the buy now behave like <b>amazon.com</b> buy now button)', 'label'=>__('Buy now behavior'),'type'=>'select', 'default'=>'simple', 'value'=>array('simple'=>'Simple', 'advance'=>'Advance (Like Amazon.com buy now button)'), 'pro'=>true),
 
             array('field'=>'sunday', 'class'=> 'bg-dark opacity-75 text-light', 'class_title'=>'text-light font-weight-light h4', 'label'=>__('On product page','pi-dcw'), 'type'=>'setting_category'),
 

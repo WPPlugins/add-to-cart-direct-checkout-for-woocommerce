@@ -4,7 +4,7 @@ Donate link: piwebsolution.com
 Tags: WooCommerce direct checkout, direct checkout, WooCommerce Single Page Checkout, one page checkout, redirect to checkout
 Requires at least: 3.0.1
 Tested up to: 6.8
-Stable tag: 2.1.73.73
+Stable tag: 2.1.73.74
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,7 +91,7 @@ Go to plugin Basic setting see the option **Redirect to page** there you can sel
 = I want to disable redirect =
 Go to Basic Setting click on **Enable redirect on add to cart** This is used to enable and disable the redirect
 
-= I want to set redirect on on product only =
+= I want to set redirect on product only =
 PRO version has this Features
 In the pro version, you can disable global redirect and set a redirect for you one product.
 This way user will be redirected only when they Add to cart that specific product, and they won't be redirected when they add to cart other products
@@ -120,8 +120,8 @@ You can do that in the FREE version you can have one category page as default re
 But in PRO version you can set product level redirect, so if someone buys a Pen you can redirect them to Books category or even a single Book (product)
 This way you can create a complete funnel of redirects
 
-= Increase sell-by redirecting the customer to the different product then they buy one =
-Say someone buys T-shirt then as soon as they add to cart this t-shirt, they get redirected to Paints product page, say if they even add some pain in the cart they will be redirected to some other product, this way they will go on buying 
+= Increase sell-by redirecting the customer to the different product when they buy one =
+Say someone buys T-shirt then as soon as they add to cart this t-shirt, they get redirected to Paints product page, say if they even add some paint in the cart they will be redirected to some other product, this way they will go on buying 
 
 = I want to change add to cart button text =
 Yes you can change it from the plugin setting
@@ -173,7 +173,7 @@ Yes you can do that using the Pro version it gives you the option to link produc
 = Customize the size of the Quick View box =
 You can customize the width of the Quick view box in the pro version
 
-= Redirect customer to custom thankyou page on order success =
+= Redirect customer to custom thank you page on order success =
 Pro version gives you option to redirect customer to custom page on successful order placement 
 
 = Set different thank you page url for different product =
