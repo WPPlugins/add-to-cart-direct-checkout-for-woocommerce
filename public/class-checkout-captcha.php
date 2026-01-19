@@ -1,4 +1,5 @@
 <?php 
+if ( ! defined( 'ABSPATH' ) ) exit;
 
 class Checkout_Captcha {
 
@@ -123,6 +124,7 @@ class Checkout_Captcha {
         $this->generate_captcha_image();
         $imageData = ob_get_contents();
         ob_end_clean();
+        //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         echo 'data:image/png;base64,' . base64_encode($imageData);
         wp_die(); // Prevent further execution
     }
@@ -133,7 +135,7 @@ class Checkout_Captcha {
         $characters = $this->get_characters();
         $captchaCode = '';
         for ($i = 0; $i < $this->captchaLength; $i++) {
-            $captchaCode .= $characters[rand(0, strlen($characters) - 1)];
+            $captchaCode .= $characters[wp_rand(0, strlen($characters) - 1)];
         }
 
         return $captchaCode;
@@ -162,8 +164,8 @@ class Checkout_Captcha {
 
         // Add noise (random lines)
         for ($i = 0; $i < 10; $i++) {
-            $lineColor = imagecolorallocate($image, rand(100, 200), rand(100, 200), rand(100, 200));
-            imageline($image, rand(0, $this->width), rand(0, $this->height), rand(0, $this->width), rand(0, $this->height), $lineColor);
+            $lineColor = imagecolorallocate($image, wp_rand(100, 200), wp_rand(100, 200), wp_rand(100, 200));
+            imageline($image, wp_rand(0, $this->width), wp_rand(0, $this->height), wp_rand(0, $this->width), wp_rand(0, $this->height), $lineColor);
         }
 
         // Add the CAPTCHA text
@@ -172,8 +174,8 @@ class Checkout_Captcha {
         $x = 10; // Starting x position
         $character_spacing = 30;
         for ($i = 0; $i < strlen($captchaCode); $i++) {
-            $angle = rand(-10, 10); // Random angle
-            $y = rand(30, 40); // Random y position
+            $angle = wp_rand(-10, 10); // Random angle
+            $y = wp_rand(30, 40); // Random y position
             imagettftext($image, $fontSize, $angle, $x, $y, $textColor, $this->fontPath, $captchaCode[$i]);
             $x += $character_spacing; // Increment x position
         }
@@ -196,6 +198,7 @@ class Checkout_Captcha {
 
         header('Content-Type: image/png');
         $image->setImageFormat('png');
+        //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         echo $image;
 
         $image->clear();
@@ -206,9 +209,9 @@ class Checkout_Captcha {
     {
         $draw = new ImagickDraw();
         for ($i = 0; $i < 10; $i++) {
-            $draw->setStrokeColor(new ImagickPixel(sprintf('rgb(%d,%d,%d)', rand(100, 200), rand(100, 200), rand(100, 200))));
+            $draw->setStrokeColor(new ImagickPixel(sprintf('rgb(%d,%d,%d)', wp_rand(100, 200), wp_rand(100, 200), wp_rand(100, 200))));
             $draw->setStrokeWidth(1);
-            $draw->line(rand(0, $this->width), rand(0, $this->height), rand(0, $this->width), rand(0, $this->height));
+            $draw->line(wp_rand(0, $this->width), wp_rand(0, $this->height), wp_rand(0, $this->width), wp_rand(0, $this->height));
         }
         $image->drawImage($draw);
     }
@@ -223,8 +226,8 @@ class Checkout_Captcha {
         $x = 10;
         $characterSpacing = 30;
         for ($i = 0; $i < strlen($captchaCode); $i++) {
-            $angle = rand(-10, 10);
-            $y = rand(30, 40);
+            $angle = wp_rand(-10, 10);
+            $y = wp_rand(30, 40);
             $draw->annotation($x, $y, $captchaCode[$i]);
             $x += $characterSpacing;
         }

@@ -2,6 +2,8 @@
 
 namespace PISOL\DCW\FRONT;
 
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 class SoldIndividuallyFront{
 
     static $instance = null;
