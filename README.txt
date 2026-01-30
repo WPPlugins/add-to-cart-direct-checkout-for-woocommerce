@@ -1,10 +1,9 @@
 === Add to Cart Redirect for WooCommerce ===
 Contributors: rajeshsingh520
-Donate link: piwebsolution.com
 Tags: WooCommerce direct checkout, direct checkout, WooCommerce Single Page Checkout, one page checkout, redirect to checkout
 Requires at least: 3.0.1
 Tested up to: 6.9
-Stable tag: 2.1.77
+Stable tag: 2.1.79
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
