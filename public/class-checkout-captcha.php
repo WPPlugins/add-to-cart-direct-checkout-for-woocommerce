@@ -59,8 +59,10 @@ class Checkout_Captcha {
 
         add_action('woocommerce_checkout_order_processed', [$this, 'clear_captcha_session_after_checkout']);
 
-        add_action('wc_ajax_pi_dcw_generate_captcha', [$this, 'send_generated_captcha_image']);
-        add_action('wc_ajax_pi_dcw_refresh_captcha', [$this, 'refreshCaptcha']);
+        add_action('wp_ajax_pi_dcw_generate_captcha', [$this, 'send_generated_captcha_image']);
+        add_action('wp_ajax_nopriv_pi_dcw_generate_captcha', [$this, 'send_generated_captcha_image']);
+        add_action('wp_ajax_pi_dcw_refresh_captcha', [$this, 'refreshCaptcha']);
+        add_action('wp_ajax_nopriv_pi_dcw_refresh_captcha', [$this, 'refreshCaptcha']);
 
         add_action('wp_enqueue_scripts', [$this, 'enqueueScripts']);
         
@@ -81,7 +83,7 @@ class Checkout_Captcha {
         echo '<div id="pi_dcw_captcha">';
         echo '<input type="text" name="captcha_field" id="captcha_field" class="input-text" required placeholder="'.esc_attr($placeholder).'">';
         echo '<div class="captcha_image_container">';
-        echo '<img src="' . esc_url( site_url('?wc-ajax=pi_dcw_generate_captcha') ) . '" alt="CAPTCHA" id="captcha_image">';
+        echo '<img src="' . esc_url( admin_url('admin-ajax.php?action=pi_dcw_generate_captcha') ) . '" alt="CAPTCHA" id="captcha_image">';
         echo '</div>';
         echo '<a href="#" id="refresh_captcha" title="'.esc_attr($refresh_title).'"><img src="'.esc_url(plugin_dir_url( __FILE__ ).'img/refresh.svg').'" id="captcha_refresh_icon">.</a>';
         echo '</div>';
@@ -113,6 +115,10 @@ class Checkout_Captcha {
     }
 
     public function send_generated_captcha_image() {
+        nocache_headers();
+        if (ob_get_length()) {
+            ob_end_clean();
+        }
         $this->generate_captcha_image();
         wp_die();
     }
@@ -142,7 +148,7 @@ class Checkout_Captcha {
     }
 
     private function generate_captcha_image() {
-        header('Content-type: image/png');
+        header('Content-Type: image/png');
         
         $captcha_string = $this->generateCaptchaCode();
         
@@ -181,7 +187,6 @@ class Checkout_Captcha {
         }
 
         // Output image
-        header('Content-Type: image/png');
         imagepng($image);
         imagedestroy($image);
     }
@@ -196,7 +201,6 @@ class Checkout_Captcha {
         $this->addCaptchaText($image, $captchaCode);
         $image->swirlImage(20);
 
-        header('Content-Type: image/png');
         $image->setImageFormat('png');
         //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         echo $image;
@@ -244,7 +248,7 @@ class Checkout_Captcha {
             $('body').on('click','#refresh_captcha', function (e) {
                 e.preventDefault();
                 jQuery('#pi_dcw_captcha').addClass('loading');
-                $.get('" .home_url('?wc-ajax=pi_dcw_refresh_captcha'). "', function (data) {
+                $.get('" .admin_url('admin-ajax.php?action=pi_dcw_refresh_captcha'). "', function (data) {
                     $('#captcha_image').attr('src', data); // Update image src with new data URL
                     jQuery('#pi_dcw_captcha').removeClass('loading');
                     jQuery('#captcha_field').val(''); // Clear the input field
